@@ -145,6 +145,10 @@
       .section-head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 30px; }
       .section-head h2 { font-size: clamp(28px, 3.6vw, 38px); }
       .section-head .more { margin-left: auto; font-size: 16.5px; }
+      .otd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+      .otd-list li { border-left: 3px solid var(--gold); padding-left: 16px; line-height: 1.6; }
+      .otd-list .otd-year { font-weight: 700; color: var(--gold); margin-right: 8px; white-space: nowrap; }
+      .otd-source { color: var(--ink-soft); font-size: 14px; margin-top: 18px; }
       .ornament { display: flex; align-items: center; gap: 14px; margin: 6px 0 26px; }
       .ornament::before, .ornament::after { content: ""; height: 1px; flex: 1; background: var(--line); }
       .ornament svg { width: 17px; height: 17px; }
@@ -846,6 +850,18 @@
                 </div>
               </article>
             </div>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="wrap">
+            <div class="section-head">
+              <h2>On This Day in History</h2>
+              <span class="more" id="otd-date"></span>
+            </div>
+            <p id="otd-status" style="color:var(--ink-soft)">Loading today's moments from history…</p>
+            <ul id="otd-list" class="otd-list"></ul>
+            <p class="otd-source">Source: <a href="https://slashyear.com" target="_blank" rel="noopener">SlashYear</a> — every entry quoted from a cited Wikipedia revision.</p>
           </div>
         </section>
 
@@ -4557,6 +4573,47 @@
 
         window.addEventListener("hashchange", render);
         render();
+
+        // "On This Day in History" — free SlashYear API, no key, CORS open.
+        // Fetches today's dated events and shows five spread across the centuries,
+        // each linked to its Wikipedia source revision.
+        (function loadOnThisDay() {
+          var list = document.getElementById("otd-list");
+          var status = document.getElementById("otd-status");
+          var dateEl = document.getElementById("otd-date");
+          if (!list || !window.fetch) return;
+          var now = new Date();
+          var months = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+          var monthName = months[now.getMonth()];
+          var day = now.getDate();
+          if (dateEl) dateEl.textContent = now.toLocaleDateString("en-US", { month: "long", day: "numeric" });
+          function escapeHtml(s) {
+            return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          }
+          fetch("https://slashyear.com/api/date/" + monthName + "-" + day + ".json")
+            .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+            .then(function (data) {
+              var groups = data.groups || [];
+              var eventsGroup = null;
+              for (var g = 0; g < groups.length; g++) {
+                if (groups[g].title === "Events") { eventsGroup = groups[g]; break; }
+              }
+              var events = (eventsGroup && eventsGroup.items) || [];
+              if (!events.length) throw new Error("no events");
+              var n = Math.min(5, events.length);
+              var html = "";
+              for (var i = 0; i < n; i++) {
+                var it = events[Math.floor(i * events.length / n)];
+                var src = (it.cite && it.cite.url) ? ' <a href="' + String(it.cite.url).replace(/"/g, "") + '" target="_blank" rel="noopener">Source</a>' : "";
+                html += '<li><span class="otd-year">' + escapeHtml(it.year_label) + '</span>' + escapeHtml(it.text) + src + '</li>';
+              }
+              list.innerHTML = html;
+              if (status) status.style.display = "none";
+            })
+            .catch(function () {
+              if (status) status.textContent = "Today's moments from history could not be loaded right now — please check back later.";
+            });
+        })();
 
         // Contact form: this preview has no mailbox behind it — say so plainly.
         var form = document.getElementById("contact-form");
