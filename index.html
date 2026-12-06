@@ -287,6 +287,14 @@
       .foot-grid a:hover { color: var(--gold-bright); }
       .foot-brand p { color: var(--ink-faint); font-size: 16px; margin: 12px 0 0; max-width: 30em; }
       .copyright { border-top: 1px solid var(--line-soft); padding: 18px 0 26px; color: var(--ink-faint); font-size: 15px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+      .foot-articles { padding: 10px 0 22px; }
+      .foot-articles h3 { font-size: 17px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; font-family: "Source Serif 4", Georgia, serif; font-weight: 700; }
+      .foot-articles ul { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 36px; }
+      .foot-articles li { break-inside: avoid; margin-bottom: 8px; }
+      .foot-articles a { color: var(--ink-soft); font-size: 15px; }
+      .foot-articles a:hover { color: var(--gold-bright); }
+      @media (max-width: 900px) { .foot-articles ul { columns: 2; } }
+      @media (max-width: 620px) { .foot-articles ul { columns: 1; } }
 
       /* ---------- Responsive ---------- */
       @media (max-width: 900px) {
@@ -4521,6 +4529,64 @@
             </ul>
           </div>
         </div>
+        <nav class="foot-articles" aria-label="All articles">
+          <h3>All Articles</h3>
+          <ul>
+              <li><a href="article/abu-bakr-siddiq/">Abu Bakr al-Siddiq: The Man Who Believed Without Asking</a></li>
+              <li><a href="article/ain-jalut/">20,000 Slaves vs the Mongol Empire — How Did They Win? Ain Jalut 1260</a></li>
+              <li><a href="article/ajmer-sharif/">Khwaja Gharib Nawaz of Ajmer Sharif: The Saint Who Won Millions of Hearts Without a Sword</a></li>
+              <li><a href="article/baghdad-1258/">1258: How Baghdad Fell — Then an Army of Slaves Stopped the Mongols</a></li>
+              <li><a href="article/battle-of-al-qadisiyyah/">The Battle of al-Qadisiyyah (636) — How 33 War Elephants Failed to Save an Empire</a></li>
+              <li><a href="article/battle-of-badr/">Battle of Badr: 313 vs 1,000 — How Did They Win?</a></li>
+              <li><a href="article/battle-of-manzikert-1071/">The Battle of Manzikert 1071: The Friday That Changed the Map of the World</a></li>
+              <li><a href="article/battle-of-mutah-629/">3,000 Men Faced an Empire&#x27;s Army — How Did They All Get Home?</a></li>
+              <li><a href="article/battle-of-the-trench-627/">10,000 Men vs One Ditch — How Did a Trench Save a City?</a></li>
+              <li><a href="article/battle-of-uhud/">Battle of Uhud: 700 vs 3,000 — How Was a Won Battle Lost?</a></li>
+              <li><a href="article/beggars-gift/">The Beggar&#x27;s Gift: A Poor Man Gave Everything to a Little Girl</a></li>
+              <li><a href="article/bilal-ibn-rabah/">Bilal ibn Rabah: Voice of Unshakeable Faith</a></li>
+              <li><a href="article/conquest-of-makkah/">10,000 Torches Over Makkah: The Night a Great City Was Taken Without a Massacre</a></li>
+              <li><a href="article/db-cooper/">D.B. Cooper: The Man Who Jumped From a Jet at 10,000 Feet — and Was Never Found</a></li>
+              <li><a href="article/elisa-lam/">Elisa Lam Vanished in an Elevator — Found 19 Days Later</a></li>
+              <li><a href="article/fall-of-granada-1492/">1492: The Keys That Ended 781 Years of Muslim Spain</a></li>
+              <li><a href="article/franklin-expedition-1845/">129 Men Vanished in the Arctic — How Did DNA Name Them 180 Years On?</a></li>
+              <li><a href="article/gardner-heist/">How Did Two Fake Cops Steal $500M in Art — And Never Get Caught?</a></li>
+              <li><a href="article/grocery-bill/">He Paid a Stranger&#x27;s Grocery Bill — She Found Him Years Later</a></li>
+              <li><a href="article/hazrat-usman/">Hazrat Usman (RA): Zun-Nurain — The Merchant Khalifa Whose Wealth Became a Trust</a></li>
+              <li><a href="article/humpback-whale/">Humpback Whale Saves Diver From Shark — Incredible True Ocean Story</a></li>
+              <li><a href="article/immortal-jellyfish/">Immortal Jellyfish: The Tiny Animal That Never Dies — Explained</a></li>
+              <li><a href="article/isra-miraj/">Isra and Miraj Explained: The Night Journey to the Seven Heavens</a></li>
+              <li><a href="article/jadav-payeng-forest-man/">Jadav Payeng: The Man Who Planted a Forest Alone</a></li>
+              <li><a href="article/king-solomon/">King Solomon: A Throne in the Blink of an Eye — And the Ant That Stopped His Army</a></li>
+              <li><a href="article/lonely-old-man/">The Lonely Old Man Nobody Visited — An Emotional Father &amp; Son Story</a></li>
+              <li><a href="article/marfa-lights/">Marfa Lights: Three Hours, No Road, and One Light Science Cannot Explain</a></li>
+              <li><a href="article/mh370/">What Really Happened to MH370? The Mystery No One Solved</a></li>
+              <li><a href="article/millionaire-in-rags/">Never Judge a Book by Its Cover: The Millionaire in Rags</a></li>
+              <li><a href="article/night-guard/">The Night Guard Talked to a Painting for 31 Years — The Reason Broke Everyone&#x27;s Heart</a></li>
+              <li><a href="article/otzi-iceman/">Ötzi the Iceman Is Still Alive? Scientists Found Living Microbes</a></li>
+              <li><a href="article/people-of-the-cave/">People of the Cave: 7 Men Slept 309 Years — The True Quran Story</a></li>
+              <li><a href="article/prison-to-purpose/">From Prison to Purpose: A True Redemption Story That Will Inspire You</a></li>
+              <li><a href="article/prophet-ayub/">Prophet Ayub: The Man Who Lost Everything But Never Lost Faith</a></li>
+              <li><a href="article/prophet-yusuf/">Prophet Yusuf Story: Betrayed &amp; Enslaved — Then He Ruled Egypt</a></li>
+              <li><a href="article/rain-of-fish/">Rain of Fish: The Town Where Fish Fall From the Sky Every Year</a></li>
+              <li><a href="article/roanoke/">The Lost Colony of Roanoke: 115 People Vanished Without a Trace</a></li>
+              <li><a href="article/salem-1692/">Salem 1692: The Real Witch Trials Behind America&#x27;s Halloween Capital</a></li>
+              <li><a href="article/sleepers-of-the-cave/">The Sleepers of the Cave: 309 Years Asleep</a></li>
+              <li><a href="article/stray-dog/">Stray Dog Rescue: A Lonely Old Man Saves a Dog — Then It Saves Him</a></li>
+              <li><a href="article/street-sweeper/">Street Sweeper Worked 30 Years Unnoticed — Then One Stormy Night</a></li>
+              <li><a href="article/tabuk-630/">30,000 Marched to Face Rome — But No Army Was Waiting | Tabuk 630</a></li>
+              <li><a href="article/tariq-ibn-ziyad-gibraltar/">Tariq ibn Ziyad: The General Who Gave Gibraltar Its Name</a></li>
+              <li><a href="article/the-janitor/">The Janitor Everyone Ignored Had a Secret That Shocked the School</a></li>
+              <li><a href="article/thousand-dinars/">The 1,000 Dinars He Threw Into the Sea | True Sahih Bukhari Story</a></li>
+              <li><a href="article/trial-expired/">TRIAL EXPIRED — Her $99.99 Trial Expired… Then She Changed (AI Short Film)</a></li>
+              <li><a href="article/umar-justice/">Umar ibn al-Khattab: Justice in a Patched Cloak</a></li>
+              <li><a href="article/umar-widow/">Umar ibn al-Khattab and the Starving Widow</a></li>
+              <li><a href="article/unsolved-mysteries/">Unsolved Mysteries: Mohenjo-daro, Bermuda Triangle &amp; Bhangarh</a></li>
+              <li><a href="article/wafadar/">Wafadar: The Stray Dog Who Waited Every Morning</a></li>
+              <li><a href="article/what-if-sun-went-out/">What If the Sun Really Went Out for 24 Hours?</a></li>
+              <li><a href="article/world-2050/">The World in 2050: Flying Taxis, AI Homes &amp; Cities of Tomorrow</a></li>
+              <li><a href="article/yarmouk/">40,000 vs 100,000: How Did Khalid Win the Battle of Yarmouk?</a></li>
+          </ul>
+        </nav>
         <div class="copyright">
           <span>© 2026 Mysteries Unveiled. All rights reserved.</span>
           <span>Companion website of the Mysteries Unveiled YouTube channel.</span>
